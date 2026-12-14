@@ -9,7 +9,7 @@ assets/demo-timeline.png   timeline image from the original PDF (no longer used)
 assets/sba-workflow-map.jpg  the radial workflow map, original colors (source copy)
 assets/sba-workflow-map-bayfirst.jpg  the map recolored to BayFirst colors (embedded in the deck on slide 4)
 assets/bayfirst-logo.svg   official BayFirst logo from bayfirst.com (the deck uses an embedded copy)
-assets/fulcrum-demo.mp4    the demonstration video (slide 2; its title card at 3s is the cover)
+assets/fulcrum-demo.mp4    the demonstration video (slide 2; its title card at 1.5s is the cover)
 .nojekyll                  tells GitHub Pages to serve the files as-is
 ```
 

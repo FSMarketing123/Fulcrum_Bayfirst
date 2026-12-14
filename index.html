@@ -574,8 +574,8 @@ body.ui #dots,#dots:hover{opacity:1}
 
   /* ---- video ---- */
   const video=document.getElementById('demo'),poster=document.getElementById('poster'),player=document.getElementById('player');
-  const COVER_T=3;let started=false;
-  /* show the video's own title card (3s in) as the cover until play is pressed */
+  const COVER_T=1.5;let started=false;
+  /* show the video's own title card (1.5s in) as the cover until play is pressed */
   video.addEventListener('loadeddata',()=>{if(!started)video.currentTime=COVER_T},{once:true});
   function playVideo(){if(!started){started=true;video.currentTime=0}poster.classList.add('hide');video.play().catch(()=>{})}
   poster.onclick=playVideo;
