@@ -576,7 +576,9 @@ body.ui #dots,#dots:hover{opacity:1}
   const video=document.getElementById('demo'),poster=document.getElementById('poster'),player=document.getElementById('player');
   const COVER_T=1.5;let started=false;
   /* show the video's own title card (1.5s in) as the cover until play is pressed */
-  video.addEventListener('loadeddata',()=>{if(!started)video.currentTime=COVER_T},{once:true});
+  const showCover=()=>{if(!started&&video.readyState>=1&&video.currentTime<COVER_T-0.05)video.currentTime=COVER_T};
+  ['loadedmetadata','loadeddata','canplay'].forEach(ev=>video.addEventListener(ev,showCover));
+  showCover();
   function playVideo(){if(!started){started=true;video.currentTime=0}poster.classList.add('hide');video.play().catch(()=>{})}
   poster.onclick=playVideo;
   document.getElementById('playcta').onclick=e=>{e.stopPropagation();if(video.paused)playVideo();else video.pause()};
