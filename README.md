@@ -5,11 +5,11 @@ A self-contained HTML slide deck. There's no build step. Just push it and turn o
 ## Files
 ```
 index.html                 the deck (all styles and scripts are inside it)
-assets/demo-timeline.png   cover image for the demo video (slide 2, embedded in the deck)
+assets/demo-timeline.png   timeline image from the original PDF (no longer used)
 assets/sba-workflow-map.jpg  the radial workflow map, original colors (source copy)
 assets/sba-workflow-map-bayfirst.jpg  the map recolored to BayFirst colors (embedded in the deck on slide 4)
 assets/bayfirst-logo.svg   official BayFirst logo from bayfirst.com (the deck uses an embedded copy)
-assets/fulcrum-demo.mp4    ADD THIS: the demonstration video
+assets/fulcrum-demo.mp4    the demonstration video (slide 2; its title card at 3s is the cover)
 .nojekyll                  tells GitHub Pages to serve the files as-is
 ```
 
