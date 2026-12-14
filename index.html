@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#00461C;
+  --bg:#001F0C;
   --bg-2:#003A17;
   --panel:rgba(255,255,255,.035);
   --panel-2:rgba(255,255,255,.06);
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   radial-gradient(1200px 760px at 85% -10%,rgba(0,110,46,.28),transparent 62%),
   radial-gradient(900px 600px at -10% 110%,rgba(246,133,31,.07),transparent 60%),var(--bg)}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;transform:translate(-50%,-50%)}
-.slide{color:var(--text);position:absolute;inset:0;padding:112px 128px 0;background:radial-gradient(1100px 760px at 88% -8%,rgba(0,140,58,.55),transparent 62%),radial-gradient(900px 620px at -8% 112%,rgba(246,133,31,.10),transparent 60%),linear-gradient(160deg,#00521F 0%,#00461C 50%,#003816 100%);opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s linear .6s;overflow:hidden}
+.slide{color:var(--text);position:absolute;inset:0;padding:112px 128px 0;background:radial-gradient(1100px 760px at 88% -8%,rgba(0,120,48,.38),transparent 62%),radial-gradient(900px 620px at -8% 112%,rgba(246,133,31,.08),transparent 60%),linear-gradient(165deg,#00461C 0%,#003416 42%,#00230E 78%,#001A0A 100%);opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s linear .6s;overflow:hidden}
 .slide.active{opacity:1;visibility:visible;transition:opacity .6s var(--ease),visibility 0s}
 .slide::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
@@ -125,6 +125,16 @@ b,strong{font-weight:600;color:var(--text)}
 .s2 .cta .dot{width:10px;height:10px;border-radius:50%;background:var(--grad)}
 .s2 .missing{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px 22px;font-family:var(--mono);font-size:15px;color:#FFD48A;background:rgba(0,0,0,.7);display:none}
 .s2 .player.nofile .missing{display:block}
+/* enlarge-in-place (stays on slide 2) */
+.s2 .vback{position:absolute;inset:0;z-index:20;background:rgba(0,26,10,.94);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s var(--ease);cursor:zoom-out}
+.s2.vbig .vback{opacity:1;pointer-events:auto}
+.s2.vbig .player{position:absolute;left:56px;right:56px;top:40px;bottom:40px;width:auto;height:auto;margin:0;z-index:21;border-radius:16px;box-shadow:0 40px 140px -20px rgba(0,0,0,.6)}
+.s2 .vbtn{position:absolute;top:18px;right:18px;z-index:4;display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.28);color:#fff;font:500 18px/1 var(--sans);backdrop-filter:blur(8px);opacity:.9;transition:opacity .2s,background .2s}
+.s2 .vbtn:hover{opacity:1;background:rgba(246,133,31,.55)}
+.s2 .vbtn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s2 .vbtn .x{display:none}
+.s2.vbig .vbtn .x{display:block}.s2.vbig .vbtn .o{display:none}
+body.vbig .hit{display:none}
 .s2{padding-top:72px}
 .s2 .intro{display:grid;grid-template-columns:1fr auto;column-gap:48px;align-items:end}
 .s2 .intro .eyebrow{grid-column:1}
@@ -342,6 +352,7 @@ body.ui #dots,#dots:hover{opacity:1}
   <p class="sub" data-a style="--d:2">What Fulcrum has built for other businesses</p>
   <button class="cta" id="playcta" data-a style="--d:4"><span class="dot"></span>Play the demonstration →</button>
   </div>
+  <div class="vback" id="vback"></div>
   <div class="player" id="player" data-a style="--d:3">
     <video id="demo" playsinline controls preload="auto">
       <source src="assets/fulcrum-demo.mp4" type="video/mp4">
@@ -349,6 +360,7 @@ body.ui #dots,#dots:hover{opacity:1}
     <div class="poster" id="poster" role="button" aria-label="Play the demonstration">
       <div class="playbtn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></div>
     </div>
+    <button class="vbtn" id="vbtn" aria-label="Enlarge video"><svg class="o" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lbl">Enlarge</span></button>
     <div class="missing">Video file not found — add it to the repo as <b>assets/fulcrum-demo.mp4</b></div>
   </div>
   <div class="foot"><span></span><span class="right"><span class="wm" role="img" aria-label="Fulcrum Intelligence"><b>Fulcrum</b><i>Intelligence</i></span><span class="sep"></span><svg class="bf" viewBox="0 0 2047.99 420.64" role="img" aria-label="BayFirst"><use href="#bflogo"/></svg><span class="num">02</span></span></div>
@@ -571,12 +583,19 @@ body.ui #dots,#dots:hover{opacity:1}
   video.addEventListener('error',()=>player.classList.add('nofile'),true);
   video.querySelector('source').addEventListener('error',()=>player.classList.add('nofile'));
   video.addEventListener('ended',()=>{started=false;video.currentTime=COVER_T;poster.classList.remove('hide')});
+  /* enlarge video in place; Esc, E, the close button or a click outside shrinks it */
+  const s2=player.closest('.slide'),vbtn=document.getElementById('vbtn');
+  function setBig(on){s2.classList.toggle('vbig',on);document.body.classList.toggle('vbig',on);vbtn.querySelector('.lbl').textContent=on?'Close':'Enlarge';vbtn.setAttribute('aria-label',on?'Close enlarged video':'Enlarge video')}
+  const isBig=()=>s2.classList.contains('vbig');
+  vbtn.onclick=e=>{e.stopPropagation();setBig(!isBig())};
+  document.getElementById('vback').onclick=()=>setBig(false);
 
   /* ---- navigation ---- */
   function go(i){
     i=Math.max(0,Math.min(N-1,i));
     if(i===cur&&slides[i].classList.contains('active'))return;
     slides[cur].classList.remove('active');
+    if(isBig())setBig(false);
     if(!video.paused)video.pause();
     cur=i;
     const s=slides[cur];
@@ -596,6 +615,10 @@ body.ui #dots,#dots:hover{opacity:1}
 
   addEventListener('keydown',e=>{
     if(document.getElementById('lightbox').classList.contains('open')){if(e.key==='Escape')closeLB();return}
+    if(isBig()){
+      if(e.key==='Escape'||e.key==='e'||e.key==='E'){e.preventDefault();setBig(false);return}
+      if(e.key===' '||e.key==='k'||e.key==='K'){e.preventDefault();video.paused?playVideo():video.pause();return}
+    }
     const inVideo=document.activeElement===video;
     switch(e.key){
       case 'ArrowRight':case 'PageDown':case 'ArrowDown':e.preventDefault();next();break;
@@ -605,6 +628,7 @@ body.ui #dots,#dots:hover{opacity:1}
       case 'End':go(N-1);break;
       case 'f':case 'F':document.getElementById('fs').click();break;
       case 'k':case 'K':if(cur===1){video.paused?playVideo():video.pause()}break;
+      case 'e':case 'E':if(cur===1)setBig(true);break;
     }
   });
 
